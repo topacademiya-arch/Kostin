@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поймай мяч</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden; /* Убирает полосы прокрутки */
+            background-color: #222;
+            color: white;
+            font-family: sans-serif;
+        }
+        #ui {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 24px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="ui">Счёт: <span id="score">0</span></div>
+    <canvas id="game"></canvas>
+
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let score = 0;
+        let frameCount = 0;
+        const keys = {};
+
+        window.addEventListener("keydown", e => keys[e.code] = true);
+        window.addEventListener("keyup", e => keys[e.code] = false);
+
+        const player = { x: canvas.width / 2 - 40, y: canvas.height - 60, w: 80, h: 15, speed: 12 };
+        const balls = []; 
+        const spawnRate = 50; // Чем меньше число, тем чаще появляются мячи
+
+        class Ball {
+            constructor() {
+                this.x = Math.random() * (canvas.width - 20);
+                this.y = -20;
+                this.r = 10;
+                this.speed = 4 + Math.random() * 4;
+            }
+            update() {
+                this.y += this.speed;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x + this.r, this.y + this.r, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = "#ffaa00";
+                ctx.fill();
+            }
+        }
+
+        function update() {
+            // Очищаем экран перед каждым новым кадром
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Движение платформы
+            if (keys["ArrowLeft"] && player.x > 0) player.x -= player.speed;
+            if (keys["ArrowRight"] && player.x < canvas.width - player.w) player.x += player.speed;
+
+            // Отрисовка платформы игрока
+            ctx.fillStyle = "#00ccff";
+            ctx.fillRect(player.x, player.y, player.w, player.h);
+
+            // Создание новых мячей по счётчику кадров
+            frameCount++;
+            if (frameCount % spawnRate === 0) balls.push(new Ball());
+
+            for (let i = balls.length - 1; i >= 0; i--) {
+                const b = balls[i];
+                b.update();
+                b.draw();
+
+                // Проверка столкновения с платформой
+                if (
+                    b.y + b.r * 2 >= player.y &&
+                    b.y <= player.y + player.h &&
+                    b.x + b.r * 2 >= player.x &&
+                    b.x <= player.x + player.w
+                ) {
+                    score++;
+                    document.getElementById("score").textContent = score;
+                    balls.splice(i, 1); // Удаляем пойманный мяч
+                } else if (b.y > canvas.height) {
+                    balls.splice(i, 1); // Удаляем мяч, улетевший за экран
+                }
+            }
+
+            // Запуск следующего кадра анимации
+            requestAnimationFrame(update);
+        }
+
+        // Старт игры
+        update();
+    </script>
+</body>
+</html>
