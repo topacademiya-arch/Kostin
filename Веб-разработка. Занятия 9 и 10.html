@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Веб-разработка · Занятия 9 и 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5f3;color:#172d29;font:17px/1.65 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:36px 20px 64px}header,section{background:white;border:1px solid #ccded9;border-radius:16px;padding:clamp(18px,5vw,40px);margin-bottom:20px}header{border-top:5px solid #177c67}h1,h2,h3{line-height:1.2;color:#124b40}h1{font-size:clamp(30px,5vw,46px);margin:.25em 0}h2{font-size:clamp(24px,4vw,34px)}li+li{margin-top:8px}a{color:#08624f}code{font-family:Consolas,monospace;background:#edf5f3;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}pre{background:#17332e;color:#f3faf8;padding:14px;border-radius:8px;overflow:auto;font-size:14px;tab-size:2}pre code{background:none;padding:0;overflow-wrap:normal}.note{border-left:4px solid #177c67;background:#edf5f3;padding:10px 14px}nav a{display:inline-block;margin:4px 16px 4px 0}summary{cursor:pointer;font-weight:650}@media print{body{background:white}main{padding:0}header,section{padding:12px;border-radius:0}pre{white-space:pre-wrap;background:#f1f1f1;color:black}h2,h3{break-after:avoid}}
+</style></head><body><main>
+<header><div>Веб-разработка · Занятия 9 и 10</div><h1>Сайт для телефона и компьютера</h1><p>Доработайте сайт с предыдущих занятий, проверьте его в режиме телефона и опубликуйте через GitHub Pages. Понадобятся браузер, редактор кода и аккаунт GitHub. Все действия на GitHub можно выполнить в браузере.</p><nav aria-label="Оглавление"><a href="#lesson9">9. Адаптивная вёрстка</a><a href="#lesson10">10. Проверка и публикация</a><a href="#submit">Что сдать</a></nav></header>
+<section id="lesson9"><h2>Занятие 9. Адаптивная вёрстка</h2><p>На широком экране карточки можно показать рядом, а на узком — друг под другом. Так содержимое помещается на экране, и страницу не приходится прокручивать вправо.</p>
+<h3>1. Подготовьте страницу</h3><p>Откройте <code>index.html</code>. Проверьте, что внутри <code>&lt;head&gt;</code> есть строка ниже. Если она уже есть, оставьте одну копию. Она помогает браузеру телефона отображать страницу с учётом ширины его экрана.</p>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+<h3>2. Сделайте две колонки</h3><p>Добавьте класс <code>cards</code> родительскому блоку ваших постов или карточек. Если такого блока ещё нет, вставьте короткий пример внутрь <code>&lt;body&gt;</code>.</p>
+<pre><code>&lt;div class="cards"&gt;
+  &lt;div&gt;Первая карточка&lt;/div&gt;
+  &lt;div&gt;Вторая карточка&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Добавьте правила в конец подключённого CSS-файла. <code>grid</code> раскладывает карточки по сетке. <code>1fr 1fr</code> задаёт две равные колонки. Правило <code>@media</code> переключает сетку на одну колонку при ширине окна 600 пикселей и меньше.</p>
+<pre><code>.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<h3>3. Проверьте результат</h3><ol><li>Откройте страницу в Chrome или Edge. Нажмите <kbd>F12</kbd> и включите режим устройства кнопкой с иконкой телефона и планшета.</li><li>Проверьте ширину <strong>375 px</strong> и <strong>900 px</strong>. На 375 px карточки должны идти в одну колонку, на 900 px — в две.</li><li>Проверьте меню и изображения. Если картинка выходит за границы, добавьте в CSS <code>img { max-width: 100%; height: auto; }</code>. Если пункты меню не помещаются, разрешите им переноситься. Для меню с <code>display: flex</code> используйте <code>flex-wrap: wrap</code>.</li></ol></section>
+<section id="lesson10"><h2>Занятие 10. Проверка и обновление сайта</h2><p>Проверьте навигацию и пути к файлам. Затем опубликуйте первую версию, внесите небольшое изменение и убедитесь, что оно появилось по тому же адресу.</p>
+<h3>1. Проверьте файлы и ссылки</h3><p>Главная страница должна называться <code>index.html</code>. В примере она лежит рядом с <code>style.css</code>. Если у вас другое имя или папка, укажите фактический путь.</p>
+<pre><code>index.html
+style.css
+images/
+  cover.jpg</code></pre>
+<pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;img src="images/cover.jpg" alt="Обложка проекта"&gt;</code></pre>
+<p>Строку с CSS размещайте в <code>&lt;head&gt;</code>, картинку — в <code>&lt;body&gt;</code>. Укажите в <code>alt</code> краткое описание своего изображения. Откройте сайт локально и нажмите на каждый пункт меню. Проверьте, что открываются нужные страницы или разделы.</p>
+<h3>2. Загрузите проект на GitHub</h3><ol><li>Войдите в GitHub. Выберите <strong>+ → New repository</strong>. Задайте имя, например <code>my-web-project</code>. Выберите <strong>Public</strong>, включите добавление <strong>README</strong>, чтобы сразу создать ветку, и нажмите <strong>Create repository</strong>.</li><li>Во вкладке <strong>Code</strong> выберите <strong>Add file → Upload files</strong>. Перетащите содержимое папки проекта: HTML, CSS, дополнительные страницы и папку с изображениями. Сохраните структуру папок. Файл <code>index.html</code> должен быть виден сразу во вкладке <strong>Code</strong>.</li><li>Введите описание изменений, например <code>Add website files</code>. Выберите запись прямо в ветку <code>main</code>, если GitHub предлагает выбор, и нажмите <strong>Commit changes</strong>.</li></ol><p class="note">Публичный репозиторий и опубликованный сайт открыты для всех. Загружайте только материалы, которые можно показать другим. Личные данные, пароли и ключи оставьте вне проекта.</p>
+<h3>3. Включите GitHub Pages</h3><ol><li>Откройте <strong>Settings → Pages</strong> в своём репозитории.</li><li>В блоке <strong>Build and deployment</strong> выберите <strong>Source → Deploy from a branch</strong>.</li><li>Выберите ветку <strong>main</strong> и папку <strong>/(root)</strong>. Если ваша ветка называется иначе, выберите ветку с <code>index.html</code>. Нажмите <strong>Save</strong>.</li><li>Дождитесь публикации и обновите раздел <strong>Settings → Pages</strong>. Нажмите <strong>Visit site</strong>, когда появится ссылка. Для репозитория <code>my-web-project</code> адрес будет вида <code>https://ваш-логин.github.io/my-web-project/</code>. Подставьте свой логин или скопируйте готовую ссылку из настроек.</li></ol><p>Официальная инструкция с иллюстрациями. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Настройка GitHub Pages</a>.</p>
+<h3>4. Опубликуйте обновление</h3><p>Поменяйте заголовок страницы в локальном <code>index.html</code>. Загрузите обновлённый файл в ту же папку репозитория и подтвердите изменение через <strong>Commit changes</strong>. Проверьте статус во вкладке <strong>Actions</strong>. После завершения обновите опубликованную страницу и найдите новый заголовок.</p>
+<details><summary>Если что-то не работает</summary><ul><li><strong>Ошибка 404.</strong> Проверьте статус публикации в <strong>Actions</strong>, выбранную ветку, папку <strong>/(root)</strong> и имя <code>index.html</code>. Открывайте адрес из раздела <strong>Settings → Pages</strong>.</li><li><strong>Пропали стили или картинки.</strong> Проверьте, что файлы загружены и регистр букв совпадает. Например, <code>cover.jpg</code> и <code>Cover.jpg</code> — разные имена. Используйте путь от HTML-файла, например <code>images/cover.jpg</code> без начального слеша.</li><li><strong>Сайт показывает старую версию.</strong> Проверьте, что последний коммит попал в ветку публикации. Дождитесь завершения запуска в <strong>Actions</strong> и обновите страницу через <kbd>Ctrl</kbd> + <kbd>F5</kbd>.</li><li><strong>Проект сделан в WordPress.</strong> GitHub Pages публикует статические файлы. Для этого задания используйте HTML/CSS-версию проекта или подготовленный статический экспорт WordPress.</li></ul></details>
+</section>
+<section id="submit"><h2>Что сдать</h2><ol><li>Ссылку на опубликованный сайт из <strong>Settings → Pages</strong>.</li><li>Ссылку на репозиторий с исходными файлами.</li><li>Скриншот сайта на ширине 375 px, на котором видно, что карточки стоят в одну колонку.</li></ol><p>Перед отправкой откройте ссылку на сайт в приватном окне браузера. Проверьте заголовок, меню, картинки и расположение карточек на 375 и 900 px.</p></section>
+</main></body></html>
